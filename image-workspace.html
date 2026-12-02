@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d1d">
+<title>Vibe Studio · 图片视频工作台</title>
+<style>
+:root{--bg:#100d1d;--panel:#19152a;--panel2:#211b36;--line:#39304f;--text:#f4f0ff;--muted:#aaa0c2;--purple:#a78bfa;--purple2:#7c3aed;--good:#7ee0b2;--danger:#ff8b9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211638 0,#100d1d 48%);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{font-size:22px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--purple)}.tag{font-size:11px;color:#d6c7ff;border:1px solid #574579;padding:4px 9px;border-radius:30px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:8px 0}.intro{color:var(--muted);margin:8px 0 22px}.card{background:rgba(25,21,42,.94);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0;box-shadow:0 10px 30px #0002}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 13px;font-weight:750;font-size:17px}.sub{font-size:12px;color:var(--muted);font-weight:400}
+label{display:block;font-size:13px;color:#d7cfee;margin:10px 0 6px}input,textarea,select{width:100%;background:#100d1d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font:inherit;outline:none}textarea{min-height:112px;resize:vertical}input:focus,textarea:focus,select:focus{border-color:var(--purple)}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.btn{border:0;border-radius:11px;padding:11px 15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#8b5cf6,#6d28d9);cursor:pointer}.btn.secondary{background:#302746;border:1px solid #514369;color:#eee8ff}.btn.ghost{background:transparent;border:1px solid var(--line);color:#ded5f4}.btn.danger{background:#482431;color:#ffc0ca;border:1px solid #77404d}.btn:disabled{opacity:.45;cursor:not-allowed}.upload{border:1.5px dashed #8067ad;border-radius:15px;padding:25px 14px;text-align:center;background:#171126;cursor:pointer}.upload strong{display:block;font-size:16px}.upload small{display:block;color:var(--muted);margin-top:5px}.upload input{display:none}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:10px;margin-top:14px}.tile{background:#100d1d;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}.tile img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#29213b}.tile .meta{padding:8px}.filename{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tile .actions{display:flex;gap:5px;margin-top:7px}.tile button{flex:1;padding:6px 2px;font-size:11px;border-radius:7px}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:16px}.preview-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}.screen{background:#08070d;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.screen canvas{width:min(100%,270px);aspect-ratio:9/16;background:#211b36;border-radius:8px;display:block;margin:auto}.screen small{display:block;color:var(--muted);margin-top:8px}.hint{font-size:12px;color:var(--muted)}.status{font-size:12px;color:var(--good);min-height:20px;margin-top:8px}.warn{background:#302516;border:1px solid #70552a;color:#f4d69b;border-radius:11px;padding:10px 12px;font-size:12px;margin-top:12px}.checkline{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin:10px 0}.checkline input{width:auto}.footer{color:#837a9c;text-align:center;font-size:11px;margin-top:25px}
+@media(max-width:650px){.preview-grid{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:14px}.wrap{padding:17px 12px 45px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">VIBE <span>STUDIO</span></div><div class="tag">IMAGE VIDEO WORKSPACE</div></div>
+  <h1>把你的图片，变成一支视频。</h1>
+  <p class="intro">上传自己的素材，安排顺序与字幕，添加动态运镜，制作竖屏知识短片。</p>
+
+  <section class="card">
+    <div class="section-title">01 · 视频设置 <span class="sub">先设置成片规格</span></div>
+    <div class="row">
+      <div><label for="ratio">画面比例</label><select id="ratio"><option value="9:16">9:16 · 竖屏短视频</option><option value="16:9">16:9 · 横屏</option><option value="1:1">1:1 · 正方形</option></select></div>
+      <div><label for="quality">导出分辨率</label><select id="quality"><option value="1080">1080P · 高清</option><option value="720">720P · 较快</option></select></div>
+      <div><label for="motion">动态效果</label><select id="motion"><option value="zoom">缓慢推近</option><option value="pan">横向平移</option><option value="alternate">推近与平移交替</option><option value="none">静态画面</option></select></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-title">02 · 上传你的图片 <span class="sub" id="count">0 张素材</span></div>
+    <label class="upload" for="files"><strong>＋ 点击选择图片，或从相册添加</strong><small>支持 JPG / PNG / WEBP，可一次选择多张。图片只在当前浏览器中处理。</small><input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+    <div class="row" style="margin-top:12px">
+      <button class="btn secondary" id="addMore">继续添加图片</button>
+      <button class="btn ghost" id="clearAll">清空全部素材</button>
+    </div>
+    <div class="gallery" id="gallery"><div class="empty">还没有图片。上传后会在这里显示。</div></div>
+    <p class="hint">小提示：建议准备 6～15 张清晰图片。素材顺序可以用「上移 / 下移」调整。</p>
+  </section>
+
+  <section class="card">
+    <div class="section-title">03 · 口播与字幕 <span class="sub">可粘贴已生成的文案</span></div>
+    <label for="script">口播文案 / 字幕内容</label>
+    <textarea id="script" placeholder="把你的科普口播文案粘贴在这里。示例：你知道全球画师都在用的宝藏网站吗？它就是 Pixiv……"></textarea>
+    <div class="row">
+      <div><label for="duration">目标时长（秒）</label><input id="duration" type="number" min="5" max="180" value="60"></div>
+      <div><label for="fontSize">字幕大小</label><select id="fontSize"><option value="34">标准</option><option value="42">较大</option><option value="50">特大</option></select></div>
+    </div>
+    <p class="hint">当前版本会把文案分段显示为画面字幕；尚未接入自动 AI 配音，后续可加入音频上传与配音服务。</p>
+  </section>
+
+  <section class="card">
+    <div class="section-title">04 · 预览与导出 <span class="sub">本地合成，不上传素材</span></div>
+    <div class="preview-grid">
+      <div class="screen"><canvas id="canvas" width="1080" height="1920"></canvas><small id="previewInfo">预览画布 · 1080 × 1920</small></div>
+      <div>
+        <label for="captionStyle">字幕样式</label>
+        <select id="captionStyle"><option value="dark">黑色半透明底</option><option value="plain">白字描边</option><option value="purple">紫色字幕条</option></select>
+        <label for="fit">图片适配</label>
+        <select id="fit"><option value="cover">铺满画面（可能裁切边缘）</option><option value="contain">完整显示（可能留边）</option></select>
+        <div class="row" style="margin-top:13px">
+          <button class="btn secondary" id="preview">播放预览</button>
+          <button class="btn ghost" id="stop">停止</button>
+        </div>
+        <button class="btn" id="export" style="width:100%;margin-top:10px">导出视频</button>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="warn">导出格式取决于手机浏览器支持情况。通常会导出 1080P WebM 文件，并非保证 MP4。当前版本暂不包含音轨；请勿关闭页面，直到导出完成。</div>
+      </div>
+    </div>
+  </section>
+  <p class="footer">Vibe Studio · 素材由你掌控。建议仅使用你拥有版权或已获授权的图片与音乐。</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let items=[], playing=false, raf=0, startAt=0, exportStream=null;
+const canvas=$('canvas'),ctx=canvas.getContext('2d');
+function dimensions(){const r=$('ratio').value,q=Number($('quality').value);let w=q,h=q*16/9;if(r==='16:9'){w=q;h=Math.round(q*9/16)}else if(r==='1:1'){w=q;h=q}return [w,h]}
+function resizeCanvas(){const [w,h]=dimensions();canvas.width=w;canvas.height=h;$('previewInfo').textContent=`预览画布 · ${w} × ${h}`;drawFrame(0)}
+function addFiles(files){[...files].forEach(file=>{if(!/^image\/(jpeg|png|webp)$/.test(file.type))return;const url=URL.createObjectURL(file);const img=new Image();img.onload=()=>{items.push({file,url,img,name:file.name,caption:''});renderGallery();drawFrame(0)};img.src=url});$('files').value=''}
+function renderGallery(){ $('count').textContent=`${items.length} 张素材`;const g=$('gallery');g.innerHTML='';if(!items.length){g.innerHTML='<div class="empty">还没有图片。上传后会在这里显示。</div>';return}
+items.forEach((it,i)=>{const el=document.createElement('div');el.className='tile';const im=document.createElement('img');im.src=it.url;im.alt=it.name;const meta=document.createElement('div');meta.className='meta';const name=document.createElement('div');name.className='filename';name.textContent=`${i+1}. ${it.name}`;const actions=document.createElement('div');actions.className='actions';[['↑',()=>move(i,-1)],['↓',()=>move(i,1)],['删除',()=>remove(i)]].forEach(([t,fn])=>{const b=document.createElement('button');b.className='btn secondary';b.textContent=t;b.onclick=fn;actions.appendChild(b)});meta.append(name,actions);el.append(im,meta);g.appendChild(el)})}
+function move(i,d){const j=i+d;if(j<0||j>=items.length)return;[items[i],items[j]]=[items[j],items[i]];renderGallery();drawFrame(0)}
+function remove(i){URL.revokeObjectURL(items[i].url);items.splice(i,1);renderGallery();drawFrame(0)}
+function clearAll(){items.forEach(x=>URL.revokeObjectURL(x.url));items=[];renderGallery();drawFrame(0)}
+function wrapText(text,maxWidth,font){ctx.font=font;const chars=[...text],lines=[];let line='';for(const ch of chars){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);return lines}
+function captionAt(t){const s=$('script').value.trim();if(!s)return '';const parts=s.split(/[。！？!?；;\n]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return '';const duration=Math.max(1,Number($('duration').value)||60);const idx=Math.min(parts.length-1,Math.floor(t/duration*parts.length));return parts[idx]}
+function drawFrame(t){const w=canvas.width,h=canvas.height;ctx.fillStyle='#171126';ctx.fillRect(0,0,w,h);if(!items.length){ctx.fillStyle='#cfc3e9';ctx.textAlign='center';ctx.font=`bold ${Math.round(w*.045)}px system-ui`;ctx.fillText('上传图片，开始制作',w/2,h/2);ctx.textAlign='left';return}
+const duration=Math.max(5,Number($('duration').value)||60),slot=duration/items.length,index=Math.min(items.length-1,Math.floor(t/slot)),local=(t-index*slot)/slot,it=items[index],img=it.img;
+const mode=$('motion').value,alt=mode==='alternate'?(index%2?'pan':'zoom'):mode;
+let scale=1,dx=0,dy=0;if(alt==='zoom')scale=1+local*.12;else if(alt==='pan')dx=(local-.5)*w*.10;
+const fit=$('fit').value,ir=img.width/img.height,cr=w/h;let dw,dh;if(fit==='cover'){if(ir>cr){dh=h;dw=h*ir}else{dw=w;dh=w/ir}}else{if(ir>cr){dw=w;dh=w/ir}else{dh=h;dw=h*ir}}
+dw*=scale;dh*=scale;ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.drawImage(img,(w-dw)/2+dx,(h-dh)/2,dw,dh);ctx.restore();
+const cap=captionAt(t);if(cap){const fs=Number($('fontSize').value)||34;const lines=wrapText(cap,w*.82,`600 ${fs}px system-ui`);const lineH=fs*1.35,pad=fs*.45,bw=w*.9,bh=lines.length*lineH+pad*2,x=(w-bw)/2,y=h*.78-bh/2;const style=$('captionStyle').value;if(style==='dark'){ctx.fillStyle='rgba(0,0,0,.62)';roundRect(ctx,x,y,bw,bh,fs*.3);ctx.fill()}else if(style==='purple'){ctx.fillStyle='rgba(74,42,115,.88)';roundRect(ctx,x,y,bw,bh,fs*.3);ctx.fill()}ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`700 ${fs}px system-ui`;ctx.fillStyle='#fff';lines.forEach((line,k)=>{if(style==='plain'){ctx.strokeStyle='rgba(0,0,0,.9)';ctx.lineWidth=fs*.16;ctx.strokeText(line,w/2,y+pad+lineH*(k+.5))}ctx.fillText(line,w/2,y+pad+lineH*(k+.5))});ctx.textAlign='left';ctx.textBaseline='alphabetic'}
+ctx.fillStyle='rgba(0,0,0,.42)';ctx.font=`${Math.max(14,w*.018)}px system-ui`;ctx.fillText(`${String(index+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}`,w*.05,h*.95)}
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function stop(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0}
+function animate(now){if(!playing)return;const t=((now-startAt)/1000)%Math.max(5,Number($('duration').value)||60);drawFrame(t);raf=requestAnimationFrame(animate)}
+$('files').addEventListener('change',e=>addFiles(e.target.files));$('addMore').onclick=()=>$('files').click();$('clearAll').onclick=clearAll;
+$('ratio').onchange=resizeCanvas;$('quality').onchange=resizeCanvas;
+$('preview').onclick=()=>{if(!items.length){$('status').textContent='请先上传图片。';return}stop();playing=true;startAt=performance.now();animate(startAt);$('status').textContent='正在播放预览。'};
+$('stop').onclick=()=>{stop();drawFrame(0);$('status').textContent='预览已停止。'};
+$('export').onclick=async()=>{if(!items.length){$('status').textContent='请先上传图片。';return}if(!canvas.captureStream||!window.MediaRecorder){$('status').textContent='当前浏览器不支持网页视频导出，请使用新版 Chrome。';return}
+stop();const seconds=Math.max(5,Math.min(180,Number($('duration').value)||60));const stream=canvas.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';if(MediaRecorder.isTypeSupported('video/mp4'))mime='video/mp4';let recorder;try{recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000})}catch(e){$('status').textContent='浏览器无法创建视频编码器：'+e.message;return}
+const chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onerror=()=>{$('status').textContent='导出失败，请尝试降低分辨率或使用新版 Chrome。'};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`vibe-studio-${Date.now()}.${recorder.mimeType.includes('mp4')?'mp4':'webm'}`;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);stream.getTracks().forEach(t=>t.stop());$('status').textContent=`导出完成：${(blob.size/1024/1024).toFixed(1)} MB。文件格式：${recorder.mimeType.includes('mp4')?'MP4':'WebM'}。`;};
+$('status').textContent='正在本地合成视频，请保持页面打开……';recorder.start(500);const start=performance.now();function frame(now){const elapsed=(now-start)/1000;drawFrame(Math.min(elapsed,seconds));if(elapsed<seconds){requestAnimationFrame(frame)}else{recorder.stop()}}requestAnimationFrame(frame);
+};
+resizeCanvas();renderGallery();
+</script>
+</body>
+</html>
