@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vibe Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d19;color:#f5f1ff;font-family:Arial,"Microsoft YaHei",sans-serif;padding:20px}
+header{padding:25px 0}
+.logo{color:#b99aff;font-size:27px;font-weight:bold}
+.sub{color:#9e95ae;font-size:13px;margin-top:8px}
+h2{font-size:21px;margin-top:28px}
+.card{background:#1d1829;border:1px solid #393047;border-radius:17px;padding:17px;margin:15px 0}
+label{display:block;color:#c9b9e8;margin-bottom:10px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #49405b;border-radius:10px;background:#110e19;color:white;font-size:15px;margin-bottom:15px}
+textarea{min-height:95px;resize:vertical}
+button{border:0;border-radius:10px;padding:13px 17px;background:#9668e8;color:white;font-size:14px;font-weight:bold;cursor:pointer}
+button:active{opacity:.7}
+.secondary{background:#393047;margin-top:8px}
+.result{white-space:pre-wrap;line-height:1.9;color:#e5dafa;font-size:14px}
+footer{text-align:center;color:#746b80;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ VIBE STUDIO</div>
+<div class="sub">YOUR AI SHORT VIDEO WORKSPACE</div>
+</header>
+
+<div class="card">
+<h2>01 / 创作设置</h2>
+<label>视频主题</label>
+<input id="topic" placeholder="例如：为什么人类会做梦？">
+<label>视频类型</label>
+<select id="type">
+<option>知识科普</option>
+<option>科技探索</option>
+<option>生活知识</option>
+<option>历史故事</option>
+<option>冷知识</option>
+</select>
+<label>视频时长</label>
+<select id="duration">
+<option value="30">30秒</option>
+<option value="60" selected>1分钟</option>
+<option value="90">1分30秒</option>
+<option value="180">3分钟</option>
+</select>
+<button onclick="generate()">✦ 生成创作方案</button>
+</div>
+
+<div class="card">
+<h2>02 / 口播文案</h2>
+<div id="script" class="result">你的口播文案将在这里出现。</div>
+<button class="secondary" onclick="copyText('script')">复制文案</button>
+</div>
+
+<div class="card">
+<h2>03 / 视频分镜</h2>
+<div id="shots" class="result">等待生成分镜...</div>
+<button class="secondary" onclick="copyText('shots')">复制分镜</button>
+</div>
+
+<div class="card">
+<h2>04 / 标题灵感</h2>
+<div id="titles" class="result">等待生成标题...</div>
+<button class="secondary" onclick="copyText('titles')">复制标题</button>
+</div>
+
+<div class="card">
+<h2>05 / 字幕草稿</h2>
+<div id="captions" class="result">等待生成字幕...</div>
+<button class="secondary" onclick="copyText('captions')">复制字幕</button>
+</div>
+
+<footer>VIBE STUDIO · CREATE YOUR OWN STORY</footer>
+
+<script>
+function generate(){
+const topic=document.getElementById('topic').value.trim();
+const type=document.getElementById('type').value;
+const time=Number(document.getElementById('duration').value);
+if(!topic){alert('请先输入视频主题');return;}
+
+const script=`【开场】\n你有没有想过，${topic}？\n\n【展开】\n今天我们就从一个有趣的角度，一起了解这个问题。\n\n首先，我们需要知道，这个话题背后其实有很多值得探索的细节。\n\n其次，换一个角度来看，它和我们的日常生活也有着密切的联系。\n\n【结尾】\n这就是今天的${type}分享。关于${topic}，你还有什么想了解的？欢迎在评论区告诉我！`;
+
+const scenes=[
+['开场','使用吸引眼球的相关画面，配合大字标题。'],
+['知识引入','展示主题相关的图片或视频素材。'],
+['核心内容','用动态图形、关键词和辅助画面解释知识。'],
+['细节补充','加入案例、数据或对比画面。'],
+['结尾','总结重点，出现评论互动提示。']
+];
+
+document.getElementById('script').textContent=script;
+document.getElementById('shots').textContent=scenes.map((s,i)=>`镜头${i+1}：${s[0]}\n画面建议：${s[1]}`).join('\n\n');
+document.getElementById('titles').textContent=
+`1. 关于${topic}，你可能一直不知道\n2. 揭开${topic}背后的秘密\n3. 这才是${topic}真正有趣的地方\n4. 你真的了解${topic}吗？`;
+document.getElementById('captions').textContent=
+`00:00  ${topic}？\n00:05  今天我们一起来了解这个话题。\n00:${String(Math.floor(time/3)).padStart(2,'0')}  探索背后的知识与细节。\n00:${String(Math.floor(time*2/3)).padStart(2,'0')}  原来还有这样的知识。\n00:${String(time).padStart(2,'0')}  你还想了解什么？`;
+}
+function copyText(id){
+const text=document.getElementById(id).textContent;
+if(!text || text.startsWith('等待') || text.startsWith('你的口播')){
+alert('请先生成内容');
+return;
+}
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>alert('复制成功！')).catch(()=>alert('复制失败，请长按文字复制'));
+}else{
+alert('请长按文字复制');
+}
+}
+</script>
+</body>
+</html>
